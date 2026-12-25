@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sherry 的创意工作室</title>
+<meta name="theme-color" content="#352215">
+<meta name="description" content="小狐狸在等一封信，木塔里藏着五枚印章。来 Sherry 的工作室，逛逛我用 AI 做的游戏、短片和小工具。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23412a20'/%3E%3Cpath fill='%23ffedc6' d='M32 4C35 25 39 29 60 32C39 35 35 39 32 60C29 39 25 35 4 32C25 29 29 25 32 4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="room" aria-label="Sherry 的创意工作室">
+  <div id="lens">
+    <div id="plate">
+      <img id="sunset" alt="夕阳透进阁楼。小狐狸抱着一封信，木塔亮起灯，猫咪在相机后面的软垫上睡着了。" fetchpriority="high" draggable="false">
+      <img id="moonlight" alt="" draggable="false">
+      <div class="beam" aria-hidden="true"></div>
+      <canvas id="air" aria-hidden="true"></canvas>
+      <div id="focusLight"></div>
+    </div>
+  </div>
+  <div id="flash"></div>
+  <header>
+    <button type="button" id="logo" aria-label="Sherry 的工作室，关于我"><span class="spark"></span>Sherry</button>
+    <nav aria-label="主导航">
+      <button type="button" data-page="works">作品</button>
+      <button type="button" data-page="about">关于</button>
+      <button type="button" data-page="contact">联系 <i data-i="ne"></i></button>
+    </nav>
+  </header>
+  <section id="objects" aria-label="房间里的作品"></section>
+  <footer>
+    <div id="tools">
+      <button type="button" id="time" aria-label="切换到夜晚" title="切换到夜晚"><i data-i="moon"></i><span>入夜</span></button>
+      <em></em>
+      <button type="button" id="motion" aria-label="暂停动效" title="暂停动效"><i data-i="pause"></i></button>
+    </div>
+    <button type="button" id="discover" aria-pressed="false"><i data-i="shimmer"></i><span>找彩蛋</span></button>
+  </footer>
+</main>
+<dialog id="panel" aria-labelledby="panelTitle">
+  <div id="page"></div>
+  <button type="button" id="close" aria-label="回到工作室" title="回到工作室"><i data-i="close"></i></button>
+</dialog>
+<div id="announcer" aria-live="polite" class="sr"></div>
+<noscript>打开浏览器的 JavaScript 功能，就可以来工作室探索作品了。邮箱为 sherryeyrew@163.com。</noscript>
+<script src="assets.js"></script>
+<script src="catalog.js"></script>
+<script src="app.js"></script>
+<script src="scene.js"></script>
+</body></html>

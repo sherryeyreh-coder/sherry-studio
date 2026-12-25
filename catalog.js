@@ -1,0 +1,36 @@
+// 每件作品的场景坐标均以原始横版 / 竖版画布为基准。
+// 依次为点击范围 x、y、宽、高，以及标签锚点 x、y、排列方向。
+const email = 'sherryeyrew@163.com'
+const projects = [
+  { id:'tower',title:'应县木塔', label:'应县木塔', category:'三维网页游戏',
+    line:'从山门走到第五层，集齐五枚印章。',
+    body:'我想知道，沿着应县木塔的木梯一直走上去，每一层会看见什么？于是我做了一座能走进去的塔。登上五层后，记得去南边的外廊看夕阳。',
+    note:'这是一座艺术复原的木塔，庭院和远山来自想象。',
+    image:'tower.webp', more:'inside.webp',url:'https://sherryeyreh-coder.github.io/pagoda/?lang=zh', cta:'去登塔',
+    wide:[812,97,423,570,1136,239,'right'], mobile:[411,510,278,523,550,505,'up'] },
+  { id:'fox',title:'小狐邮局',label:'小狐邮局',category:'寻宝游戏',
+    line:'把一封信藏进家里的四道谜题。',
+    body:'把礼物藏好，交给小狐狸带路。两个人挤在一块屏幕前，猜谜、找线索，再完成一件小事。最后一站，才轮到那封信出场。',
+    image:'fox.webp', video:'fox.mp4', aspect:'4/5', cta:'猜第一道谜',
+    wide:[306,344,217,258,451,430,'right'],mobile:[152,805,194,254,220,801,'up'] },
+  { id:'film',title:'吉林',subtitle:'雪落之处，热气腾腾',label:'光影手记',category:'AI 短片',
+    line:'雪落之处，热气腾腾。',
+    body:'天池的雪、松花江的雾凇、窗上的剪纸。我把吉林的冬天收进了 40 个镜头里，想让你在一片雪白里也能感到热气。',
+    note:'22 秒 · 29 张原创底图 · 静音放映',image:'film.webp',video:'film.mp4',aspect:'16/9',cta:'全屏放映',
+    wide:[1285,596,238,203,1485,668,'right'],mobile:[488,1204,269,209,495,1320,'left'] },
+  { id:'cat',title:'呼噜邮局',label:'呼噜邮局',category:'互动信笺',
+    line:'有一封信被小猫压住了。',
+    body:'信送到了，可是邮差睡着了。轻轻摸一摸它，等它挪开爪子，读读那封给老朋友的信。',
+    image:'cat.webp',video:'cat.mp4',aspect:'9/16',cta:'摸摸小猫',
+    wide:[1362,397,232,141,1465,408,'up'],mobile:[688,807,164,145,760,803,'up'] },
+  { id:'starlit',title:'星光来信',label:'星光来信',category:'互动贺卡',
+    line:'把一张旧照片藏进一棵星光树。',
+    body:'挑一张你们都记得的照片，写上一句当时没说出口的话。等树上的星光散开，收信人就能看到你藏起来的那一天。',
+    image:'starlit.webp',video:'starlit.mp4',aspect:'9/16',cta:'再拆一次',
+    wide:[795,4,167,162,789,84,'left'],mobile:[566,312,185,181,563,394,'left'] },
+  { id:'framepack',title:'图签',label:'图签',category:'图片工具',
+    line:'给一批商品图，一次配齐多种尺寸。',
+    body:'同一张照片，在不同的橱窗里需要不同的裁法。选好尺寸，可以先看每一版的效果，再打包下载。图片只在你的浏览器里处理。',
+    image:'framepack.jpg',tool:'framepack.html',cta:'试用图签',
+    wide:[30,311,270,263,185,314,'up'],mobile:[0,732,158,228,87,736,'up'] }
+]

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>图签　商品图批量出片</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#17372e;font:15px/1.55 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;--rule:#d6dcd5;--green:#154a3a;--quiet:#53665e}main{max-width:1260px;margin:auto;padding:0 38px 30px}header,.brand,.bar,.tools,.end,.file,.sizes,.summary,.nav,.numbers{display:flex;align-items:center;gap:12px}header,.bar,.tools,.end,.summary,.file{justify-content:space-between}header{height:78px;border-bottom:1px solid #cbd4ca}.brand{font-size:21px;font-weight:700;letter-spacing:1px;gap:10px}.brand svg{width:30px;height:30px}.brand small{font-family:Georgia,serif;font-size:17px;font-weight:400;letter-spacing:0}.privacy{font-size:13px;color:var(--quiet);display:flex;gap:7px;align-items:center}.privacy:before{content:'';width:8px;height:8px;border-radius:50%;background:#458560}.intro{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:31px 0 25px}h1,h2,p{margin:0}h1{font-size:clamp(27px,3.1vw,39px);letter-spacing:-1px;line-height:1.3;font-weight:650}h2{font-size:17px;font-weight:650}.sub{color:var(--quiet);margin-top:7px;font-size:14px}button,input,select{font:inherit;color:inherit}button{border:1px solid var(--rule);background:white;font-weight:550;border-radius:9px;min-height:44px;padding:8px 14px;cursor:pointer}button:hover{background:#edf3eb}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #c17b3e;outline-offset:3px}.cta{background:var(--green);color:white;border-color:var(--green);padding:12px 22px;white-space:nowrap}.cta:hover{background:#0d382b}button.text{border:0;background:transparent;color:var(--green);font-size:13px;text-decoration:underline;text-underline-offset:4px;padding:5px 2px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 362px;gap:20px;align-items:start}.card{background:#fff;border:1px solid var(--rule);border-radius:18px;min-width:0}#desk{padding:20px 23px 18px}.bar{min-height:36px}.badge{font-size:12px;color:#8d3b1d;background:#ffebdc;border-radius:6px;font-weight:550;padding:4px 8px}.tools{margin:15px 0 9px}.nav{gap:7px}.nav button{min-width:44px;padding:3px;font-size:22px;font-weight:400}#name{max-width:100%;word-break:break-all;font-size:14px;font-weight:600}#origin,#pos,small,.hint,.end{font-size:13px;color:var(--quiet)}#pos{font-variant-numeric:tabular-nums;white-space:nowrap}.stage{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:20px 14px;background:#ebeee8;border-radius:12px;padding:24px 18px;border:1px solid #e3e7e0;min-height:312px;align-items:center}.stage figure{margin:0;min-width:0;text-align:center}.frame{display:flex;align-items:center;justify-content:center;height:clamp(157px,16.3vw,217px)}canvas{max-width:100%;max-height:100%;height:auto;width:auto;box-shadow:0 5px 13px #19392b13,0 0 0 1px #264f3910}figcaption{font-size:14px;margin-top:16px;font-weight:600}figcaption small{display:block;font-size:12px;font-weight:400;letter-spacing:.2px;font-variant-numeric:tabular-nums}.strip{display:flex;gap:10px;overflow:auto;padding:14px 4px 12px}button.thumb{width:62px;height:62px;background:#f0f2ee;border:2px solid transparent;padding:3px;flex-shrink:0}.thumb[aria-pressed=true]{border-color:var(--green);background:white}.thumb img{width:100%;height:100%;object-fit:contain}.footnote{border-top:1px solid var(--rule);padding-top:11px;display:flex;align-items:center;justify-content:space-between;gap:8px}.footnote small{font-size:12px}aside{padding:23px}fieldset{padding:0;margin:0;border:0;min-width:0}legend{padding:0;margin:0 0 9px;font-weight:650;font-size:16px}.row{display:flex;min-height:44px;align-items:center;gap:9px;font-size:14px;cursor:pointer}.row small{margin-left:auto;font-size:13px;font-variant-numeric:tabular-nums}.row input[type=checkbox]{margin:0;width:18px;height:18px;accent-color:var(--green)}.numbers{gap:7px;margin-left:auto}input[type=number],input[type=text],select{border:1px solid #cbd5ce;border-radius:7px;background:#fff;padding:7px 9px;min-height:40px;font-size:14px}input[type=number]{width:71px;padding:6px;appearance:textfield}input::-webkit-inner-spin-button{appearance:none}.divider{border-top:1px solid var(--rule);margin:16px 0}.field{display:grid;grid-template-columns:80px minmax(0,1fr);align-items:center;margin:10px 0;gap:10px;font-size:14px}.field input{width:100%}#expected{width:100%}.hint{font-size:12px}.summary{margin-top:15px;align-items:baseline}.summary b{font-size:24px;line-height:1.3}.warn{color:#993e17!important}.check{color:#126445}#status,#problem{font-size:13px;overflow-wrap:anywhere;margin:5px 0 8px}#download{width:100%;margin:8px 0 5px}.end{margin-top:20px;font-size:12px;flex-wrap:wrap}#desk.hover{outline:3px dashed #317e5d;outline-offset:-6px}#problem:empty{display:none}progress{width:100%;accent-color:var(--green)}[hidden]{display:none!important}.tip{font-size:12px;line-height:1.6;color:var(--quiet);margin:4px 0 0}#job{overflow-wrap:anywhere}#job a{color:var(--green)}.empty{grid-column:1/-1;text-align:center;color:var(--quiet)}@media(max-width:970px){main{padding:0 20px 20px}.layout{grid-template-columns:minmax(0,1fr) 318px;gap:12px}aside,#desk{padding:16px}.stage{gap:16px 8px;padding:14px 10px;grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}.frame{height:144px}.stage{min-height:243px}.intro{margin:24px 0 18px}.footnote{flex-wrap:wrap}.row{font-size:13px}}@media(max-width:760px){.layout{grid-template-columns:minmax(0,1fr)}header{height:62px}.intro{display:block}.intro button{margin-top:15px;width:100%}.brand small{display:none}main{padding:0 13px 20px}.sub{font-size:13px}.stage{grid-template-columns:repeat(auto-fit,minmax(80px,1fr));min-height:195px;gap:16px 8px}.frame{height:115px}figcaption{font-size:13px;margin-top:9px}figcaption small{font-size:11px}.numbers input{width:65px}.tools{flex-wrap:wrap}.end{gap:6px}.field input,.field select{font-size:16px}.nav{margin-left:auto}.footnote small{max-width:70%}.privacy{font-size:12px}}
+</style>
+<main>
+<header><div class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><path fill="#164c39" d="M1 1h23v6H7v17H1zm9 9h23v23H10z"/><path fill="#dfef9d" d="M15 27l5-11 4 7 4-3v7z"/></svg>图签 <small>Framepack</small></div><div class="privacy">本机处理，图片不上传</div></header>
+<div class="intro"><div><h1>一张原图，配齐多种尺寸</h1><p class="sub">预览每一版，核对数量，再按尺寸分文件夹打包。</p></div><button id="choose" class="cta">＋　选择商品图</button><input type="file" accept="image/jpeg,image/png,image/webp" id="input" multiple hidden></div>
+<div class="layout"><section class="card" id="desk" aria-label="图片预览与导入">
+<div class="bar"><h2>出图预览</h2><span id="badge" class="badge">内置示例</span></div>
+<div class="tools"><div><div id="name"></div><div id="origin"></div></div><div class="nav"><button id="prev" aria-label="上一张">‹</button><span id="pos"></span><button id="next" aria-label="下一张">›</button></div></div>
+<div id="stage" class="stage"></div><div class="strip" id="strip" aria-label="原图列表"></div>
+<div class="footnote"><small>拖入或选择图片会替换本批。支持 JPG、PNG、WebP，每批最多 80 张。</small><button class="text" id="reset">恢复示例</button></div><div id="problem" class="warn" role="alert"></div>
+</section>
+<aside class="card"><fieldset id="controls"><legend>输出规格</legend>
+<label class="row"><input type="checkbox" checked value="0" class="format">竖版主图<small>295 × 431 px</small></label>
+<label class="row"><input type="checkbox" checked value="1" class="format">方形主图<small>385 × 385 px</small></label>
+<label class="row"><input type="checkbox" checked value="2" class="format">缩略图<small>210 × 210 px</small></label>
+<div class="row"><label class="row"><input type="checkbox" value="3" class="format" id="custom">自定义</label><div class="numbers"><input id="width" aria-label="自定义宽度，像素" type="number" min="32" max="3000" value="800">×<input id="height" aria-label="自定义高度，像素" type="number" min="32" max="3000" value="800"></div></div>
+<div class="divider"></div><label class="field">画面处理<select id="mode"><option value="fit">完整保留，空白处补白</option><option value="fill">铺满画面，居中裁剪</option></select></label>
+<label class="field">文件名前缀<input id="prefix" type="text" maxlength="32" placeholder="选填，如 SPRING"></label>
+<label class="field">约定张数<input type="number" min="1" step="1" id="expected" placeholder="选填，用于核对总数"></label>
+<p class="hint">导出为 JPG。原图不变，不去背景、不拉伸。</p></fieldset>
+<div class="divider"></div><div class="summary"><span id="equation"></span><b id="total"></b></div><div id="status" aria-live="polite"></div>
+<button id="download" class="cta">打包下载 ZIP</button><progress id="progress" hidden></progress><div class="tip" id="job" role="status">含原图与成品的文件名对照清单。</div></aside></div>
+<div class="end"><span>图签　/　离线试用版 0.1</span><span>仅处理有使用权的图片。大图请分批处理，导出后请抽查细节。</span></div>
+</main>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const formats = [['竖版主图',295,431],['方形主图',385,385],['缩略图',210,210]];
+let files = [], current = 0, demo = true, busy = false, generation = 0, resultUrl;
+const clean = name => name.normalize('NFC').replace(/[\\/:*?"<>|\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g,'_').trim().replace(/^[. ]+|[. ]+$/g,'').slice(0,48);
+const toBlob = (canvas,quality=.93) => new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error('无法编码这张图')),'image/jpeg',quality));
+async function sample(index){
+  const [paper,ink,light,name,label,wide,high] = [['#e49960','#6a241b','#fce7c2','CITRUS','柑橘红茶',900,1080],['#d3df94','#144536','#fcf8dc','FOREST','山野乌龙',1200,900],['#9cbcdf','#213963','#f6f7ed','TIDAL','海盐咖啡',950,950]][index];
+  const canvas=document.createElement('canvas');canvas.width=wide;canvas.height=high;
+  const pen=canvas.getContext('2d');pen.fillStyle='#fff';pen.fillRect(0,0,wide,high);pen.translate(wide/2,high/2);pen.scale(Math.min(wide/900,high/980),Math.min(wide/900,high/980));
+  pen.shadowColor='#1c271e3a';pen.shadowBlur=35;pen.shadowOffsetX=14;pen.shadowOffsetY=26;pen.fillStyle=ink;pen.fillRect(-254,-381,508,762);pen.shadowColor='transparent';
+  pen.fillStyle=paper;pen.fillRect(-254,-381,508,762);pen.fillStyle=ink;pen.textAlign='center';pen.font='bold 24px Arial';pen.fillText('F I E L D    N °   0 '+(index+1),0,-306);
+  pen.font='bold 88px Georgia';pen.fillText(name,0,-180,456);pen.font='28px Arial';pen.fillText(label,0,-125);
+  pen.save();pen.beginPath();pen.arc(0,83,166,0,2*Math.PI);pen.clip();pen.fillStyle=light;pen.fillRect(-180,-90,360,350);pen.fillStyle=ink;
+  if(index===0){for(let arc=0;arc<11;arc++){pen.beginPath();pen.moveTo(0,83);pen.arc(0,83,153,arc*.5712+.04,(arc+1)*.5712-.04);pen.fill()}pen.fillStyle=paper;pen.beginPath();pen.arc(0,83,22,0,7);pen.fill()}
+  else if(index===1){for(let col=-3;col<=3;col++){pen.beginPath();pen.moveTo(col*57-65,250);pen.lineTo(col*57,-45+Math.abs(col)*32);pen.lineTo(col*57+65,250);pen.fill()}}
+  else{for(let line=0;line<8;line++){pen.strokeStyle=ink;pen.lineWidth=20;pen.beginPath();pen.moveTo(-185,line*42-58);pen.bezierCurveTo(-45,line*42-150,45,line*42+38,185,line*42-58);pen.stroke()}}pen.restore();
+  pen.fillStyle=ink;pen.fillRect(-213,292,426,2);pen.font='bold 22px Arial';pen.fillText('F I E L D    S T U D I O     /     1 0 0  g',0,343);
+  return new File([await toBlob(canvas,.97)],`FIELD-0${index+1}-${name}.jpg`,{type:'image/jpeg'});
+}
+async function decode(file){
+  const url=URL.createObjectURL(file);const image=new Image();image.src=url;
+  try{await image.decode();if(!image.naturalWidth||image.naturalWidth*image.naturalHeight>40000000)throw Error('图片过大');return image}finally{URL.revokeObjectURL(url)}
+}
+function paint(image,width,height,mode){
+  const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
+  const pen=canvas.getContext('2d');pen.imageSmoothingQuality='high';pen.fillStyle='#fff';pen.fillRect(0,0,width,height);
+  const factor=(mode==='fit'?Math.min:Math.max)(width/image.naturalWidth,height/image.naturalHeight);
+  const wide=image.naturalWidth*factor,high=image.naturalHeight*factor;
+  pen.drawImage(image,(width-wide)/2,(height-high)/2,wide,high);return canvas;
+}
+function lock(value){busy=value;for(const id of ['controls','choose','prev','next','reset','download'])byId(id).disabled=value;byId('strip').inert=value}
+function invalidate(){if(resultUrl)URL.revokeObjectURL(resultUrl);resultUrl=null;byId('job').textContent='含原图与成品的文件名对照清单。'}
+async function load(batch,example){
+  if(busy||!batch.length)return;
+  if(batch.length>80){byId('problem').textContent='超出 80 张，本批未替换。请分批导入。';return}
+  lock(true);invalidate();byId('problem').textContent='';const accepted=[],rejected=[];
+  for(const file of batch){
+    byId('job').textContent=`检查原图 ${accepted.length+rejected.length+1} / ${batch.length}`;
+    try{if(file.size>30000000||!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error();
+      const image=await decode(file);const thumb=paint(image,112,112,'fit').toDataURL('image/jpeg',.86);
+      accepted.push({file,thumb,width:image.naturalWidth,height:image.naturalHeight});image.src='';
+    }catch{rejected.push(file.name)}
+  }
+  if(rejected.length){byId('problem').textContent=`未读取 ${rejected.length} 张：${rejected.slice(0,3).join('、')}。请检查格式、损坏或大小（限 30 MB、4000 万像素）。`+(accepted.length?'仅对成功读取的图片计数。':'未替换上一批图片。')}
+  if(accepted.length){files=accepted;current=0;demo=example;
+    if(example){byId('expected').value='';byId('prefix').value='';byId('mode').value='fit';document.querySelectorAll('.format').forEach((input,index)=>input.checked=index<3)}
+    byId('strip').replaceChildren();files.forEach((item,index)=>{const button=document.createElement('button');button.className='thumb';button.title=item.file.name;button.setAttribute('aria-label',`预览第 ${index+1} 张：${item.file.name}`);const image=new Image();image.src=item.thumb;image.alt='';button.append(image);button.onclick=()=>select(index);byId('strip').append(button)});
+  }
+  lock(false);invalidate();await refresh();
+}
+function select(index){if(!busy){current=(index+files.length)%files.length;refresh();const thumb=byId('strip').children[current];byId('strip').scrollLeft=thumb.offsetLeft-byId('strip').children[0].offsetLeft-65}}
+function specs(){return [...document.querySelectorAll('.format:checked')].map(input=>formats[Number(input.value)]||['自定义',Number(byId('width').value),Number(byId('height').value)])}
+function evaluateBatch(){
+  const active=specs(),count=files.length*active.length,expected=byId('expected');let issue='';
+  if(!active.length)issue='请至少勾选一种规格。';
+  else if(active.some(item=>item.slice(1).some(value=>!Number.isInteger(value)||value<32||value>3000)))issue='宽、高须是 32 至 3000 之间的整数。';
+  else if(new Set(active.map(item=>item.slice(1).join('x'))).size!==active.length)issue='输出尺寸重复，请调整自定义尺寸。';
+  else if(!expected.validity.valid)issue='约定张数应为正整数。';
+  else if(expected.value&&Number(expected.value)!==count)issue=`比约定${count>Number(expected.value)?'多':'少'} ${Math.abs(count-Number(expected.value))} 张。请先核对原图或规格。`;
+  return {active,count,issue};
+}
+async function refresh(){
+  if(!files.length)return;const revision=++generation;const item=files[current];const {active,count,issue}=evaluateBatch();
+  byId('badge').textContent=demo?'内置示例':'本地图片';byId('name').textContent=item.file.name;byId('origin').textContent=`原图 ${item.width} × ${item.height} px`;byId('pos').textContent=`${current+1} / ${files.length}`;
+  [...byId('strip').children].forEach((thumb,index)=>thumb.setAttribute('aria-pressed',String(index===current)));
+  byId('equation').textContent=`${files.length} 张原图 × ${active.length} 种规格`;byId('total').textContent=`${count} 张`;
+  byId('status').textContent=issue||(byId('expected').value?'与约定张数一致。':(demo?'当前将导出示例图。':'未填写约定张数，仅按选定规格导出。'));
+  byId('status').className=issue?'warn':'check';byId('download').disabled=!!issue||busy;
+  byId('download').textContent=demo?'下载示例 ZIP':'打包下载 ZIP';
+  if(!active.length||issue.startsWith('宽')||issue.startsWith('输出')){const note=document.createElement('div');note.className='empty';note.textContent=issue;byId('stage').replaceChildren(note);return}
+  const image=await decode(item.file);if(revision!==generation)return;const group=document.createDocumentFragment();
+  for(const [name,width,height] of active){const figure=document.createElement('figure');const box=document.createElement('div');box.className='frame';const canvas=paint(image,width,height,byId('mode').value);canvas.setAttribute('aria-label',name);box.append(canvas);const caption=document.createElement('figcaption');caption.textContent=name;const size=document.createElement('small');size.textContent=`${width} × ${height}`;caption.append(size);figure.append(box,caption);group.append(figure)}byId('stage').replaceChildren(group);image.src='';
+}
+const encoder=new TextEncoder();
+const crcLookup=Array.from({length:256},(_,value)=>{for(let bit=0;bit<8;bit++)value=value&1?(value>>>1)^0xedb88320:value>>>1;return value>>>0});
+function crc32(bytes){let crc=0xffffffff;for(const byte of bytes)crc=(crc>>>8)^crcLookup[(crc^byte)&255];return (crc^0xffffffff)>>>0}
+function pack(records){
+  const chunks=[],directory=[];let offset=0,centralSize=0;
+  const now=new Date(),date=((now.getFullYear()-1980)<<9)|((now.getMonth()+1)<<5)|now.getDate(),time=(now.getHours()<<11)|(now.getMinutes()<<5)|(now.getSeconds()>>1);
+  for(const [name,bytes] of records){const path=encoder.encode(name),crc=crc32(bytes),length=bytes.length;
+    const local=new Uint8Array(30+path.length),view=new DataView(local.buffer);view.setUint32(0,0x04034b50,true);view.setUint16(4,20,true);view.setUint16(6,2048,true);view.setUint16(10,time,true);view.setUint16(12,date,true);view.setUint32(14,crc,true);view.setUint32(18,length,true);view.setUint32(22,length,true);view.setUint16(26,path.length,true);local.set(path,30);
+    const entry=new Uint8Array(46+path.length),central=new DataView(entry.buffer);central.setUint32(0,0x02014b50,true);central.setUint16(4,20,true);entry.set(local.slice(4,30),6);central.setUint32(42,offset,true);entry.set(path,46);
+    chunks.push(local,bytes);directory.push(entry);offset+=local.length+length;centralSize+=entry.length;
+  }
+  const end=new Uint8Array(22),view=new DataView(end.buffer);view.setUint32(0,0x06054b50,true);view.setUint16(8,records.length,true);view.setUint16(10,records.length,true);view.setUint32(12,centralSize,true);view.setUint32(16,offset,true);return new Blob([...chunks,...directory,end],{type:'application/zip'});
+}
+async function save(){
+  const {active,count,issue}=evaluateBatch();if(busy||issue||!files.length)return;
+  lock(true);invalidate();const progress=byId('progress');progress.hidden=false;progress.max=count;progress.value=0;
+  try{const records=[];let size=0;const mode=byId('mode').value,tag=clean(byId('prefix').value);
+    const log=['图签 / 出图清单',`${files.length} 张原图 × ${active.length} 版 = ${count} 张 JPG（不含本清单）`,`约定张数：${byId('expected').value||'未填写'}`,`画面处理：${mode==='fit'?'完整保留，白底':'铺满画面，居中裁剪'}`,'','原图\t原尺寸\t成品路径\t提示'];
+    for(const [index,item] of files.entries()){
+      const image=await decode(item.file);const base=[tag,String(index+1).padStart(3,'0'),clean(item.file.name.replace(/\.[^.]+$/,''))||'image'].filter(Boolean).join('_');
+      for(const [,width,height] of active){const suffix=`${width}x${height}`,path=`${suffix}/${base}_${suffix}.jpg`;
+        const canvas=paint(image,width,height,mode);const bytes=new Uint8Array(await (await toBlob(canvas)).arrayBuffer());canvas.width=1;canvas.height=1;size+=bytes.length;if(size>240000000)throw Error('本批超过 240 MB，请减少原图或分批处理。');records.push([path,bytes]);
+        const enlargement=(mode==='fit'?Math.min:Math.max)(width/item.width,height/item.height)>1;
+        log.push([item.file.name.replace(/[\r\n\t]/g,' '),`${item.width}x${item.height}`,path,enlargement?'原图被放大，请检查清晰度':''].join('\t'));progress.value=records.length;byId('job').textContent=`正在出图 ${records.length} / ${count}`;
+      }image.src='';
+    }
+    if(records.length!==count)throw Error('张数不一致，已停止导出。');records.push(['出图清单.txt',encoder.encode('\ufeff'+log.join('\r\n'))]);const archive=pack(records);resultUrl=URL.createObjectURL(archive);
+    const link=document.createElement('a');link.href=resultUrl;link.download=`Framepack-${demo?'demo-':''}${count}.zip`;link.textContent='重新下载';byId('job').replaceChildren(`已打包 ${count} 张 JPG 和 1 份清单。`,link);link.click();
+  }catch(error){byId('job').textContent=`未导出：${error.message} 请尝试分批处理。`}
+  finally{progress.hidden=true;lock(false);refresh()}
+}
+byId('prev').onclick=()=>select(current-1);byId('next').onclick=()=>select(current+1);
+byId('choose').onclick=()=>byId('input').click();byId('input').onchange=event=>{load([...event.target.files],false);event.target.value=''};
+byId('controls').oninput=event=>{if(['width','height'].includes(event.target.id))byId('custom').checked=true;invalidate();refresh()};
+byId('download').onclick=save;
+for(const action of ['dragover','drop','dragleave'])window.addEventListener(action,event=>{event.preventDefault();byId('desk').classList.toggle('hover',action==='dragover');if(action==='drop')load([...event.dataTransfer.files],false)});
+async function reset(){if(!busy)await load(await Promise.all([0,1,2].map(sample)),true)}
+byId('reset').onclick=reset;reset();
+</script>
+</html>
