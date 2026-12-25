@@ -76,7 +76,9 @@ function resize(){
  if(lastMode!==prefix){
   lastMode=prefix
   $('#sunset').src=asset(prefix+'.webp')
-  $('#moonlight').src=asset(prefix+'-night.webp')
+  const loadNight=()=>{if(lastMode===prefix)$('#moonlight').src=asset(prefix+'-night.webp')}
+  if(state.night)loadNight()
+  else $('#sunset').decode().then(()=>setTimeout(loadNight,1200)).catch(()=>{})
  }
  baseW=portrait?852:1672;baseH=portrait?1846:tile?1672:941
  // Protect all three focal objects on tablets and ultrawide displays.
@@ -184,6 +186,7 @@ room.onpointerup=room.onpointercancel=release
 room.onpointerleave=()=>{mx=my=0;state.pointer=[0,0];invalidate()}
 room.ondblclick=e=>{if(!e.target.closest('button,.target'))magnify(tz>1?1:1.6,e.clientX,e.clientY)}
 function changeLight(){
+ if(!state.night)$('#moonlight').src=asset(lastMode+'-night.webp')
  state.night=!state.night
  room.classList.toggle('night',state.night)
  const msg=state.night?'切换到夕阳':'切换到夜晚'

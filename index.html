@@ -7,6 +7,15 @@
 <meta name="theme-color" content="#352215">
 <meta name="description" content="小狐狸在等一封信，木塔里藏着五枚印章。来 Sherry 的工作室，逛逛我用 AI 做的游戏、短片和小工具。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23412a20'/%3E%3Cpath fill='%23ffedc6' d='M32 4C35 25 39 29 60 32C39 35 35 39 32 60C29 39 25 35 4 32C25 29 29 25 32 4'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="Sherry 的创意工作室">
+<meta property="og:description" content="走进阁楼，跟着狐狸去寻宝，登上应县木塔，或是坐下来看看吉林的雪。">
+<meta property="og:image" content="https://sherryeyreh-coder.github.io/sherry-studio/assets/wide.webp">
+<meta property="og:url" content="https://sherryeyreh-coder.github.io/sherry-studio/">
+<link rel="preload" as="image" type="image/webp" href="assets/mobile.webp" media="(aspect-ratio < 815/1000)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="assets/tile.webp" media="(815/1000 <= aspect-ratio < 153/100)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="assets/wide.webp" media="(aspect-ratio >= 153/100)" fetchpriority="high">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -45,8 +54,8 @@
 </dialog>
 <div id="announcer" aria-live="polite" class="sr"></div>
 <noscript>打开浏览器的 JavaScript 功能，就可以来工作室探索作品了。邮箱为 sherryeyrew@163.com。</noscript>
-<script src="assets.js"></script>
+<script>window.files={}</script>
 <script src="catalog.js"></script>
 <script src="app.js"></script>
-<script src="scene.js"></script>
+<script src="scene.js" fetchpriority="low" defer></script>
 </body></html>
