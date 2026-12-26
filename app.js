@@ -1,6 +1,15 @@
 (() => {
 'use strict'
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)]
+// Keep early clicks in order without making the room wait for analytics.js.
+if (!window.studioStats) {
+ const queue=[['page','home']]
+ const add=(type,id)=>{ if(queue.length<110)queue.push([type,id]) }
+ window.studioStats={queue,page:id=>add('page',id),click:id=>add('click',id)}
+}
+const track=id=>window.studioStats?.click(id)
+const primary={fox:'fox_quiz',film:'film_fullscreen',cat:'cat_play',starlit:'starlit_replay',framepack:'framepack_try'}
+const named={works:'nav_works',contact:'nav_contact',prev:'previous_work',next:'next_work',flip:'tower_flip',copy:'email_copy',return:'back_detail'}
 const room=$('#room'), plate=$('#plate'), lens=$('#lens'), panel=$('#panel'), page=$('#page'), area=$('#objects'), motion=$('#motion'), toggle=$('#time'), hint=$('#discover'), flash=$('#flash')
 const icons={
  ne:'M5 19 19 5 M6 5h13v13',close:'M5 5l14 14M5 19 19 5', right:'M3 12h18m-7-7 7 7-7 7',left:'M21 12H3m7-7-7 7 7 7',moon:'M20.8 14.3A9.3 9.3 0 0 1 9.7 3.2 9.3 9.3 0 1 0 20.8 14.3Z',sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2',
@@ -154,7 +163,7 @@ function magnify(z,x=w/2,y=h/2){
  room.classList.add('magnified')
  invalidate()
 }
-zoomBtn.onclick=()=>tz>1?recenter():magnify(1.55,w*.54,h*.55)
+zoomBtn.onclick=()=>{track('zoom_toggle');tz>1?recenter():magnify(1.55,w*.54,h*.55)}
 room.addEventListener('pointermove',e=>{
  if(!drag&&e.pointerType==='mouse'&&!panel.open){
   mx=e.clientX/w*2-1;my=e.clientY/h*2-1
@@ -188,6 +197,7 @@ room.ondblclick=e=>{if(!e.target.closest('button,.target'))magnify(tz>1?1:1.6,e.
 function changeLight(){
  if(!state.night)$('#moonlight').src=asset(lastMode+'-night.webp')
  state.night=!state.night
+ track(state.night?'switch_night':'switch_day')
  room.classList.toggle('night',state.night)
  const msg=state.night?'切换到夕阳':'切换到夜晚'
  toggle.innerHTML=icon(state.night?'sun':'moon')+'<span>'+(state.night?'夕照':'入夜')+'</span>'
@@ -201,10 +211,11 @@ function motionUI(){
  motion.innerHTML=icon(state.reduce?'play':'pause')
  invalidate()
 }
-motion.onclick=()=>{state.reduce=!state.reduce;motionUI()}
+motion.onclick=()=>{track('motion_toggle');state.reduce=!state.reduce;motionUI()}
 reduced.addEventListener?.('change',()=>{state.reduce=reduced.matches;motionUI()})
 let hunting=false
-hint.onclick=()=>{
+hint.onclick=e=>{
+ if(e.isTrusted)track(hunting?'show_main':'show_hidden')
  recenter()
  hunting=!hunting
  room.classList.toggle('hunt',hunting)
@@ -215,6 +226,7 @@ hint.onclick=()=>{
 }
 function inspect(i,button){
  if(panel.open||departing)return
+ track('open_'+projects[i].id)
  backFocus=button
  const o=places[i],r=o.rect
  const x=zLeft+(r[0]+r[2]*.5)/baseW*sw,y=zTop+(r[1]+r[3]*.5)/baseH*sh
@@ -234,11 +246,13 @@ function show(kind,content){
  mode=kind;state.paused=true
  panel.classList.remove('screen')
  panel.dataset.page=kind
+ panel.dataset.view=kind==='detail'?projects[focusIndex].id:kind
  page.querySelector('video')?.pause()
  page.innerHTML=content
  page.scrollTop=0
  if(!panel.open)panel.showModal()
  else if(!state.reduce)page.animate([{opacity:.2,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:240})
+ window.studioStats?.page(panel.dataset.view)
  const title=$('#panelTitle')
  title.tabIndex=-1;title.focus({preventScroll:true})
 }
@@ -253,6 +267,7 @@ function exit(){
 }
 function resetPanel(){
  ++seq;departing=false;mode=''
+ window.studioStats?.page('home')
  state.effect='';state.paused=false
  room.classList.remove('inspect')
  page.querySelector('video')?.pause()
@@ -341,20 +356,36 @@ const actions={
  flip:button=>{button.innerHTML=icon('rotate')+($('.pair').classList.toggle('inside')?'看塔外':'看塔内')},
  action:apply,return:()=>detail(focusIndex)
 }
+window.addEventListener('message',e=>{
+ const tool=page.querySelector('iframe')
+ if(mode==='tool' && tool && e.source===tool.contentWindow && e.origin==='null' &&
+    ['framepack_choose','framepack_download','framepack_reset'].includes(e.data)) track(e.data)
+})
 page.onclick=e=>{
+ const link=e.target.closest('a')
+ if(link && mode==='contact')track('email_write')
+ if(link && mode==='detail' && projects[focusIndex].id==='tower')track('tower_enter')
  const b=e.target.closest('button')
  if(!b)return
- if(b.dataset.project!=null)return detail(Number(b.dataset.project))
+ if(b.dataset.project!=null){
+  const i=Number(b.dataset.project)
+  track('open_'+projects[i].id)
+  return detail(i)
+ }
  if(b.dataset.guess!=null){
+  track('fox_guess')
   const win=b.dataset.guess==='1'
   $('#answer').textContent=win?'找到了！拆信前，先说一件对方做过、你还记得的小事。':'再想想，客厅里哪里坐得下一家人？'
   if(win)$('.choices').innerHTML=aBtn('回到小狐邮局','return','left')
   return
  }
- actions[b.dataset.action]?.(b)
+ const action=b.dataset.action
+ track(action==='action'?primary[projects[focusIndex].id]:
+       action==='works'&&b.classList.contains('back')?'back_works':named[action])
+ actions[action]?.(b)
 }
-$$('[data-page]').forEach(b=>b.onclick=()=>{if(!departing)actions[b.dataset.page]()})
-$('#logo').onclick=()=>{if(!departing)about()}
+$$('[data-page]').forEach(b=>b.onclick=()=>{if(!departing){track('nav_'+b.dataset.page);actions[b.dataset.page]()}})
+$('#logo').onclick=()=>{if(!departing){track('nav_about');about()}}
 window.addEventListener('keydown',e=>{
  if(e.altKey||e.metaKey||e.ctrlKey||document.fullscreenElement)return
  if(panel.open){
